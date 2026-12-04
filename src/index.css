@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #1e293b;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+/* ---------- Slide transitions ---------- */
+.stage {
+  perspective: 1800px;
+}
+
+.slide-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  animation-duration: 700ms;
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* slide */
+.enter-slide-fwd { animation-name: enterSlideFwd; }
+.exit-slide-fwd { animation-name: exitSlideFwd; }
+.enter-slide-back { animation-name: enterSlideBack; }
+.exit-slide-back { animation-name: exitSlideBack; }
+@keyframes enterSlideFwd { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes exitSlideFwd { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+@keyframes enterSlideBack { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes exitSlideBack { from { transform: translateX(0); } to { transform: translateX(100%); } }
+
+/* fade */
+.enter-fade-fwd, .enter-fade-back { animation-name: enterFade; }
+.exit-fade-fwd, .exit-fade-back { animation-name: exitFade; }
+@keyframes enterFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes exitFade { from { opacity: 1; } to { opacity: 0; } }
+
+/* zoom */
+.enter-zoom-fwd { animation-name: enterZoomFwd; }
+.exit-zoom-fwd { animation-name: exitZoomFwd; }
+.enter-zoom-back { animation-name: enterZoomBack; }
+.exit-zoom-back { animation-name: exitZoomBack; }
+@keyframes enterZoomFwd { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: scale(1); } }
+@keyframes exitZoomFwd { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(1.3); } }
+@keyframes enterZoomBack { from { opacity: 0; transform: scale(1.3); } to { opacity: 1; transform: scale(1); } }
+@keyframes exitZoomBack { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(0.7); } }
+
+/* flip */
+.enter-flip-fwd { animation-name: enterFlipFwd; }
+.exit-flip-fwd { animation-name: exitFlipFwd; }
+.enter-flip-back { animation-name: enterFlipBack; }
+.exit-flip-back { animation-name: exitFlipBack; }
+@keyframes enterFlipFwd { from { opacity: 0; transform: rotateY(90deg); } to { opacity: 1; transform: rotateY(0); } }
+@keyframes exitFlipFwd { from { opacity: 1; transform: rotateY(0); } to { opacity: 0; transform: rotateY(-90deg); } }
+@keyframes enterFlipBack { from { opacity: 0; transform: rotateY(-90deg); } to { opacity: 1; transform: rotateY(0); } }
+@keyframes exitFlipBack { from { opacity: 1; transform: rotateY(0); } to { opacity: 0; transform: rotateY(90deg); } }
+
+/* ---------- Inside-slide effects ---------- */
+.pop {
+  opacity: 0;
+  animation: popIn 600ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(24px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.grow-bar {
+  transform-origin: left center;
+  animation: growBar 1400ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes growBar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.float {
+  animation: floatY 3.5s ease-in-out infinite;
+}
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.smoke {
+  animation: smokeMove 3s ease-in-out infinite;
+}
+@keyframes smokeMove {
+  0%, 100% { transform: translateY(0); opacity: 0.8; }
+  50% { transform: translateY(-8px); opacity: 0.4; }
+}
